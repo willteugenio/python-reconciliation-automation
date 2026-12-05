@@ -1,10 +1,4 @@
-"""Leitura e validação do CSV de origem.
-
-O arquivo de entrada usa os nomes de coluna em português que chegavam
-dos arquivos de conciliação (``id_transacao, data, descricao, valor,
-tipo, origem``). A tradução para os nomes canônicos acontece aqui, e
-só aqui — o resto do código trabalha apenas com o modelo normalizado.
-"""
+"""Leitura e validação do CSV de origem. A tradução das colunas em português para os nomes canônicos acontece aqui, e só aqui."""
 from __future__ import annotations
 
 import csv
@@ -14,7 +8,6 @@ from pathlib import Path
 from .models import Transaction
 from .normalizer import categorize, normalize_amount, normalize_date, normalize_description, normalize_kind
 
-# Tradução de colunas: nome no arquivo -> nome canônico.
 COLUMN_MAP = {
     "id_transacao": "transaction_id",
     "transaction_id": "transaction_id",
@@ -35,13 +28,7 @@ REQUIRED = ("transaction_id", "date", "description", "amount", "kind")
 
 
 def parse_csv(path: str | Path) -> tuple[list[Transaction], list[str]]:
-    """Lê o CSV e devolve (transações válidas, anomalias).
-
-    Linhas inválidas não interrompem o processamento: são registradas
-    em ``anomalies`` com o número da linha e o motivo, e a linha é
-    descartada. Isso é o comportamento esperado em conciliação —
-    o relatório precisa mostrar o que não foi conciliado, e por quê.
-    """
+    """Devolve (transações válidas, anomalias). Linhas inválidas não interrompem o processamento: são registradas com número da linha e motivo, e descartadas."""
     transactions: list[Transaction] = []
     anomalies: list[str] = []
 
