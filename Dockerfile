@@ -3,7 +3,6 @@ FROM python:3.12-slim
 
 WORKDIR /app
 
-# Sem dependências externas em produção.
 COPY pyproject.toml requirements.txt ./
 COPY src ./src
 COPY data ./data
