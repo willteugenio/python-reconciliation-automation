@@ -1,0 +1,3 @@
+# Sem dependências externas em produção — apenas biblioteca padrão.
+# Dependências de desenvolvimento (testes):
+#   pytest
