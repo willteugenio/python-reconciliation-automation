@@ -1,0 +1,9 @@
+id_transacao,data,descricao,valor,tipo,origem
+TX-1001,05/11/2026,Pagamento fornecedor Alfa,1250.75,saida,arquivo_banco_a.csv
+TX-1002,06/11/2026,Recebimento cliente Beta,"2.480,00",entrada,arquivo_banco_a.csv
+TX-1003,2026-11-07,Taxa de servico mensal,89.90,saida,arquivo_banco_b.csv
+TX-1001,05/11/2026,Pagamento fornecedor Alfa,1250.75,saida,arquivo_banco_a.csv
+TX-1004,08/11/2026,Recebimento cliente Gama,1750.00,entrada,arquivo_banco_b.csv
+TX-1005,,Reembolso sem data,320.00,entrada,arquivo_banco_b.csv
+TX-1006,10/11/2026,Compra de material de escritorio,,saida,arquivo_banco_a.csv
+TX-1007,11/11/2026,Recebimento cliente Delta,"1.100,50",entrada,arquivo_banco_a.csv
