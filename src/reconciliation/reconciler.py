@@ -1,4 +1,4 @@
-"""Reconciliação: totais, duplicatas e anomalias."""
+
 from __future__ import annotations
 
 from collections import Counter
@@ -8,13 +8,7 @@ from .models import ReconciliationResult, Transaction
 
 
 def reconcile(transactions: list[Transaction], anomalies: list[str] | None = None) -> ReconciliationResult:
-    """Soma entradas/saídas e detecta duplicatas por transaction_id.
-
-    Duplicata = mesmo ``transaction_id`` aparecendo mais de uma vez.
-    A primeira ocorrência entra nos totais; as demais são listadas
-    em ``duplicates`` e não somam de novo — evita contar o mesmo
-    lançamento duas vezes, o erro mais comum em conciliação manual.
-    """
+    """Soma entradas e saídas e detecta duplicatas por transaction_id. A primeira ocorrência soma; as demais são só listadas, para não contar o mesmo lançamento duas vezes."""
     result = ReconciliationResult(anomalies=list(anomalies or []))
     seen: Counter[str] = Counter()
 
