@@ -23,7 +23,6 @@ _CATEGORY_KEYWORDS: dict[str, tuple[str, ...]] = {
 
 
 def normalize_date(raw: str) -> str:
-    """Converte uma data para ISO 8601. Levanta ValueError se inválida."""
     value = (raw or "").strip()
     if not value:
         raise ValueError("data vazia")
@@ -36,7 +35,6 @@ def normalize_date(raw: str) -> str:
 
 
 def normalize_amount(raw: str) -> Decimal:
-    """Converte um valor para Decimal. Levanta ValueError se inválido."""
     value = (raw or "").strip()
     if not value:
         raise ValueError("valor vazio")
@@ -50,12 +48,10 @@ def normalize_amount(raw: str) -> Decimal:
 
 
 def normalize_description(raw: str) -> str:
-    """Remove espaços extras e padroniza em maiúsculas."""
     return " ".join((raw or "").split()).upper()
 
 
 def categorize(description: str) -> str:
-    """Inferencia de categoria por palavra-chave (descrição já normalizada)."""
     lowered = description.lower()
     for category, keywords in _CATEGORY_KEYWORDS.items():
         if any(keyword in lowered for keyword in keywords):
@@ -64,7 +60,6 @@ def categorize(description: str) -> str:
 
 
 def normalize_kind(raw: str) -> str:
-    """Normaliza o tipo para 'entrada' ou 'saida'."""
     value = (raw or "").strip().lower()
     if value in {"entrada", "receita", "credito", "crédito", "in"}:
         return "entrada"
