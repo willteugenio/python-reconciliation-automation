@@ -1,9 +1,4 @@
-"""CLI da ferramenta de conciliação.
-
-Uso:
-    python -m reconciliation --input data/sample_input.csv --output out/report.json
-    python -m reconciliation --input data/sample_input.csv --output out/report.csv --format csv
-"""
+"""CLI da ferramenta de conciliação."""
 from __future__ import annotations
 
 import argparse
