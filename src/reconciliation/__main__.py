@@ -1,4 +1,3 @@
-"""Permite rodar com ``python -m reconciliation``."""
 from .cli import main
 
 if __name__ == "__main__":
