@@ -1,4 +1,4 @@
-"""Modelos de dados — sem dependências externas."""
+"""Modelos de dados."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -7,8 +7,6 @@ from decimal import Decimal
 
 @dataclass(frozen=True)
 class Transaction:
-    """Uma transação normalizada, pronta para reconciliação."""
-
     transaction_id: str
     date: str  # ISO 8601: YYYY-MM-DD
     description: str
@@ -20,8 +18,6 @@ class Transaction:
 
 @dataclass
 class ReconciliationResult:
-    """Resultado de uma reconciliação."""
-
     total_in: Decimal = Decimal("0")
     total_out: Decimal = Decimal("0")
     count_in: int = 0
